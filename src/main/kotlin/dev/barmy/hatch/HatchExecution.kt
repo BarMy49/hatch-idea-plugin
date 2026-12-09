@@ -55,7 +55,7 @@ class HatchExecution(private val project: Project) : Disposable {
                     if (disposed) { handler.destroyProcess(); return@invokeLater }
                     run.handler = handler
                     console.attachToProcess(handler)
-                    handler.addProcessListener(object : ProcessAdapter() {
+                    handler.addProcessListener(object : ProcessListener {
                         override fun processTerminated(event: ProcessEvent) {
                             ApplicationManager.getApplication().invokeLater {
                                 if (disposed) return@invokeLater
