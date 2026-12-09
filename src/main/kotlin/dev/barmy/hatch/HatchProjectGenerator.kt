@@ -3,7 +3,7 @@ package dev.barmy.hatch
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.components.*
 import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory
-import com.intellij.openapi.fileEditor.FileEditorManager
+import com.intellij.openapi.fileEditor.OpenFileDescriptor
 import com.intellij.openapi.module.Module
 import com.intellij.openapi.progress.ProgressIndicator
 import com.intellij.openapi.progress.ProgressManager
@@ -116,7 +116,7 @@ class HatchProjectGenerator : DirectoryProjectGenerator<HatchCreationOptions> {
         directory.refresh(true, true) {
             ApplicationManager.getApplication().invokeLater {
                 if (!project.isDisposed) {
-                    directory.findChild("pyproject.toml")?.let { FileEditorManager.getInstance(project).openFile(it, true) }
+                    directory.findChild("pyproject.toml")?.let { OpenFileDescriptor(project, it).navigate(true) }
                     project.getService(HatchDiscovery::class.java).refresh()
                 }
             }
